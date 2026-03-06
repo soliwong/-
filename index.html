@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招标代理费计算器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .result h2 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .result p {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .error {
+            color: #e74c3c;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>招标代理费计算器</h1>
+        
+        <form id="calculatorForm">
+            <div class="form-group">
+                <label for="projectType">项目类型</label>
+                <select id="projectType" required>
+                    <option value="">请选择项目类型</option>
+                    <option value="construction">工程</option>
+                    <option value="goods">货物</option>
+                    <option value="service">服务</option>
+                </select>
+                <div class="error" id="projectTypeError"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="bidAmount">中标金额（万元）</label>
+                <input type="number" id="bidAmount" step="0.01" min="0" required placeholder="请输入中标金额">
+                <div class="error" id="bidAmountError"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="discountRate">下浮率（%）</label>
+                <input type="number" id="discountRate" step="0.1" min="0" max="100" placeholder="请输入下浮率，默认为0">
+                <div class="error" id="discountRateError"></div>
+            </div>
+            
+            <button type="button" id="calculateBtn">计算招标代理费</button>
+        </form>
+        
+        <div class="result" id="result" style="display: none;">
+            <h2>计算结果</h2>
+            <p>项目类型：<span id="resultType"></span></p>
+            <p>中标金额：<span id="resultAmount"></span> 万元</p>
+            <p>招标代理费（初步）：<span id="resultFee"></span> 万元</p>
+            <p>下浮率：<span id="resultDiscountRate"></span>%</p>
+            <p>招标代理费（最终）：<span id="resultFinalFee" style="font-weight: bold; color: #e67e22;"></span> 万元</p>
+        </div>
+        
+        <div class="info">
+            <h3>计算依据</h3>
+            <p>根据国家发展改革委《招标代理服务收费管理暂行办法》（计价格[2002]1980号）</p>
+            <p>收费标准：按差额定率累进法计算</p>
+        </div>
+    </div>
+    
+    <script src="calculator.js"></script>
+</body>
+</html>
